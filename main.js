@@ -1,69 +1,28 @@
-/* ============================================================
-   Week 7 — Random Joke Generator
-   ------------------------------------------------------------
-   Fetch a joke from a real API and show it on the page.
-   Click the button to load a new one.
-   ============================================================ */
-
-
-// The API endpoint that returns a random joke
-const JOKE_URL = "https://official-joke-api.appspot.com/random_joke";
-
-// Grab the elements where the joke will go
 const setupEl = document.getElementById("setup");
 const punchlineEl = document.getElementById("punchline");
+const newJokeBtn = document.getElementById("new-joke");
 
-
-/* ------------------------------------------------------------
-   Task 1 + Task 5: fetchJoke()
-
-   1. Use fetch() + await to get the data from JOKE_URL
-   2. Use await response.json() to turn it into a JS object
-   3. Pass the joke to displayJoke()
-   5. Wrap it all in try / catch — on error, console.error it
-      and show "Couldn't load a joke" in setupEl
-   ------------------------------------------------------------ */
-
-async function fetchJoke() {
-  // Show a loading message while we wait for the data
+async function testWithCatFact() {
+  if (newJokeBtn) newJokeBtn.disabled = true;
   setupEl.textContent = "Loading...";
   punchlineEl.textContent = "";
 
-  // ✍️ Solve it here ✍️
-
-   
+  try {
+    const response = await fetch("https://catfact.ninja/fact");
+    if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+    const data = await response.json();
+    setupEl.textContent = data.fact;
+    punchlineEl.textContent = "";
+  } catch (error) {
+    console.error(error);
+    setupEl.textContent = "Couldn't load a joke";
+  } finally {
+    if (newJokeBtn) newJokeBtn.disabled = false;
+  }
 }
 
-
-/* ------------------------------------------------------------
-   Task 2: displayJoke(joke)
-
-   Put the joke on the page, inside the displayJoke function:
-   - set setupEl.textContent to joke.setup
-   - set punchlineEl.textContent to joke.punchline
-   
-   ------------------------------------------------------------ */
-
-function displayJoke(joke) {
-  // ✍️ Solve it here ✍️
-
-   
+if (newJokeBtn) {
+  newJokeBtn.addEventListener("click", testWithCatFact);
 }
 
-
-/* ------------------------------------------------------------
-   Task 4: When #new-joke is clicked, load a new joke
-   ------------------------------------------------------------ */
-
-// ✍️ Solve it here ✍️
-
-
-
-
-/* ------------------------------------------------------------
-   Task 3: Load a joke when the page opens
-   ------------------------------------------------------------ */
-
-// ✍️ Solve it here ✍️
-
-
+testWithCatFact();
