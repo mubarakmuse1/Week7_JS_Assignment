@@ -6,7 +6,8 @@
    ============================================================ */
 
 // The API endpoint that returns a random joke
-const JOKE_URL = "https://v2.jokeapi.dev/joke/Any?type=twopart&safe-mode";
+const JOKE_URL =
+  "https://v2.jokeapi.dev/joke/Programming?type=twopart&safe-mode";
 
 // Grab the elements where the joke will go
 const setupEl = document.getElementById("setup");
